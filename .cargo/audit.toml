@@ -1,0 +1,23 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# cargo-audit config (docs/08-threat-model.md §8, docs/TESTING.md §11).
+# Auto-discovered by `cargo audit` from this path (verified locally).
+#
+# `cargo audit`'s default behavior already exits non-zero ONLY on an actual
+# vulnerability advisory; an "unmaintained" notice is reported but does not
+# fail the build unless `--deny unmaintained` (or `deny = ["unmaintained"]`
+# below) is set. This file makes that policy explicit rather than relying on
+# the tool's implicit default. The list is currently EMPTY: the one advisory
+# previously accepted here (RUSTSEC-2024-0436, `paste` 1.0.15 unmaintained, a
+# compile-time proc-macro helper reached via optionstratlib -> statrs ->
+# nalgebra -> simba) left the tree when optionstratlib 0.21 dropped it, and a
+# stale ignore is itself a policy smell. Any future entry must be an
+# UNMAINTAINED/informational notice with a written reason, mirrored in
+# deny.toml [advisories].
+#
+# A REAL vulnerability advisory on ANY crate is NEVER added here — it must
+# fail the build. `deny = ["warnings"]` is intentionally NOT set so that any
+# newly discovered vulnerability advisory (a hard "Vulnerability" finding,
+# distinct from an informational "unmaintained"/"notice") still fails
+# `cargo audit` by its own default behavior.
+[advisories]
+ignore = []

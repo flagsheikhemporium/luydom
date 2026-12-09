@@ -1,0 +1,5 @@
+{
+  "code": "forbidden",
+  "message": "missing permission Trade",
+  "schema": "rest-error.v1"
+}
